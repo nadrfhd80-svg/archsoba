@@ -36,5 +36,5 @@ Designed. Developed. Delivered.
 - Here A Discord Server For Any PLugin 
 
 <p align="center">
-  <img src="https://ibb.co/fzBSz44C/Discord-logo.jpg" alt="Logo" width="400">
+  <img src="https://i.ibb.co/fzBSz44C/Discord-logo.jpg" alt="Logo" width="400">
 </p>
