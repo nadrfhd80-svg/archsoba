@@ -31,11 +31,10 @@ Designed. Developed. Delivered.
 </p>
 
 
-
 # Discord Server
 
 - Here A Discord Server For Any PLugin 
 
 <p align="center">
-  <img src="[https://i.ibb.co/F41dYr9q/IMG-0023.jpg](https://ibb.co/fzBSz44C)" alt="Logo" width="400">
+  <img src="https://ibb.co/fzBSz44C" alt="Logo" width="400">
 </p>
