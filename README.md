@@ -13,5 +13,5 @@ My Project
 Ty To Support Me
 
 <p align="center">
-  <img src="IMG_0023.jpeg" alt="Logo" width="300">
+  <img src="https://i.ibb.co/F41dYr9q/IMG-0023.jpg" alt="Logo" width="400">
 </p>
