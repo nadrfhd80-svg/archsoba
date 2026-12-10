@@ -33,7 +33,8 @@ Designed. Developed. Delivered.
 
 # Discord Server
 
-- Here A Discord Server For Any PLugin 
+- Here A Discord Server For Any PLugin
+- https://discord.gg/F3rjrhUYbZ
 
 <p align="center">
   <img src="https://i.ibb.co/fGZSvnfd/Discord-logo.jpg" alt="Logo" width="400">
