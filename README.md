@@ -1,12 +1,29 @@
-# ArchSoba X Wi3f
+# Soba & wi3f
 
-We Are Development In Minecraft
+Independent Minecraft Plugin Developers.
 
-We Create A Many Plugin
+We build custom Minecraft plugins, develop unique systems, and create tools designed to push Minecraft servers beyond their limits.
 
-- Dialog
-  -Create System
-  - And Other 20+ Plugin
+⸻
+
+# What We Build
+
+* Custom Minecraft Plugins
+* Advanced Gameplay Mechanics
+* Server Management Systems
+* Performance & Optimization
+* Custom APIs & Integrations
+
+# Developers
+
+Developer	Role
+Soba	Developer
+wi3f	Developer
+
+⸻
+
+Turning ideas into code.
+Designed. Developed. Delivered.
  
 
 <p align="center">
