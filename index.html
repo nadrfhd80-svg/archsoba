@@ -1,283 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>ArchSoba.dev</title>
-<meta name="claude:search" content="Personal developer portfolio website for ArchSoba.dev, styled like a code editor. Minecraft plugin developer portfolio using Java and Maven. Visitors click file tabs (Main.java, plugins.yml, pom.xml, about.md, contact.json) to read about the developer, plugins and contact info. Dark theme with syntax-highlighted code, line numbers and a terminal. Similar to a VS Code themed portfolio.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchStore — Minecraft Plugin Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0f1420;--panel:#151b2b;--line:#232b40;--text:#c9d3ea;--dim:#6b7694;
-  --kw:#c792ea;--fn:#82aaff;--str:#ecc48d;--num:#f78c6c;--cm:#5c6a8a;--ok:#7fdbca;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-:root[data-theme="light"]{
-  --bg:#f6f7fb;--panel:#eceef6;--line:#d5d9e8;--text:#2b3350;--dim:#7a84a3;
-  --kw:#7c3aed;--fn:#2563eb;--str:#b45309;--num:#c2410c;--cm:#8a93b0;--ok:#0f766e;
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#f6f7fb;--panel:#eceef6;--line:#d5d9e8;--text:#2b3350;--dim:#7a84a3;
-    --kw:#7c3aed;--fn:#2563eb;--str:#b45309;--num:#c2410c;--cm:#8a93b0;--ok:#0f766e;
-  }
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font:14px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
-.brand{font-weight:600;font-size:15px}
-.brand i{font-style:normal;color:var(--ok)}
-.dots span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--line)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible{outline:2px solid var(--fn);outline-offset:2px}
-#theme{color:var(--dim);padding:4px 8px;border:1px solid var(--line);border-radius:4px}
-nav{display:flex;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--line)}
-nav button{padding:9px 16px;color:var(--dim);white-space:nowrap;border-right:1px solid var(--line);border-top:2px solid transparent}
-nav button[aria-selected="true"]{color:var(--text);background:var(--bg);border-top-color:var(--fn)}
-main{flex:1;overflow:auto;display:flex}
-.gutter{padding:16px 10px 16px 14px;color:var(--dim);text-align:right;user-select:none;border-right:1px solid var(--line);min-width:44px}
-pre{margin:0;padding:16px;flex:1;white-space:pre-wrap;word-break:break-word;font:inherit}
-.kw{color:var(--kw)}.fn{color:var(--fn)}.str{color:var(--str)}.num{color:var(--num)}.cm{color:var(--cm)}.ok{color:var(--ok)}
-a{color:var(--fn)}
-.cursor{display:inline-block;width:8px;height:1em;background:var(--ok);vertical-align:text-bottom;animation:b 1s steps(2) infinite}
-@keyframes b{50%{opacity:0}}
-footer{background:var(--fn);color:#0f1420;padding:4px 14px;font-size:12px;display:flex;justify-content:space-between}
-#term{background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;max-height:40vh;overflow:auto;font-size:13px;flex:none}
-.ln{display:flex;gap:8px;align-items:center}
-.credit{flex:none;background:#000;color:#8a93b0;text-align:center;font-size:11px;padding:6px 14px}
-.visits{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);z-index:5;display:flex;align-items:center;gap:7px;padding:5px 11px;background:var(--panel);border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--text)}
-.visits svg{color:var(--text)}
-.ps{color:var(--ok);white-space:nowrap}
-#in{background:none;border:0;color:var(--text);font:inherit;font-size:16px;outline:0;flex:1;min-width:0;caret-color:var(--ok);padding:2px 0}
-[hidden]{display:none!important}
-.right{display:flex;gap:8px;align-items:center}
-#burger,#tbtn,#gh{padding:7px 9px;border:1px solid var(--line);border-radius:4px;color:var(--text);display:grid;place-items:center}
-#gh{text-decoration:none}
-#gh:hover,#gh:focus-visible{color:var(--fn);border-color:var(--fn)}
-#tbtn{background:none;color:var(--text);border-color:var(--line)}
-#tbtn[aria-pressed='true']{border-color:var(--ok);color:var(--ok)}
-.tbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;z-index:1;margin:-10px -14px 8px;padding:5px 14px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
-#tclose{padding:2px 8px;color:var(--dim);border-radius:4px}
-#tclose:hover{color:var(--text);background:var(--bg)}
-#menu{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:170px;display:flex;flex-direction:column;overflow:hidden}
-#menu a{padding:11px 16px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
-#menu a:last-child{border-bottom:0}
-#menu a:hover,#menu a:focus-visible{background:var(--bg);color:var(--fn)}
-#worked{flex:1;overflow:auto;padding:20px 16px}
-#worked h2{font-size:22px;margin:14px 0 4px}
-#worked p{margin:0 0 6px}
-.stage{position:relative;height:230px;max-width:520px;margin:20px auto 16px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .8s ease}
-.slide img{width:120px;height:120px;object-fit:contain;border-radius:18px}
-.logo{width:88px;height:88px;border-radius:12px;border:1px dashed var(--dim);display:grid;place-items:center;font-size:28px;font-weight:600;color:var(--fn)}
-.cn{font-weight:600;font-size:16px}
-.ctrl{display:flex;justify-content:center;align-items:center;gap:14px}
-.ctrl>button{padding:4px 14px;border:1px solid var(--line);border-radius:4px}
-#sdots{display:flex;gap:8px}
-#sdots button{width:10px;height:10px;border-radius:50%;background:var(--line);padding:0}
-#sdots button.on{background:var(--fn)}
-@media (prefers-reduced-motion:reduce){.cursor{animation:none}.slide{transition:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F4F6FB;color:#15233E;font:15px/1.6 Inter,sans-serif}
+header,main,.foot{max-width:1000px;margin:auto;padding:20px}
+header,nav,.row,.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header,.foot{justify-content:space-between}
+button{font:600 14px Inter,sans-serif;border:1px solid #B9D2FF;background:#E2EDFF;color:#1B2AE0;border-radius:12px;padding:10px 18px;cursor:pointer}
+button.main{background:#1B2AE0;color:#fff;border-color:#1B2AE0}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-size:23px;font-weight:800}
+.logo svg{width:44px;height:44px}
+.center{text-align:center}.center .row{justify-content:center}
+.banner{background:linear-gradient(120deg,#0A1070,#1B2AE0 55%,#2B65F5);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;box-shadow:0 22px 50px -12px #1B2AE066}
+.banner b{display:block;font-size:clamp(34px,7vw,62px);font-weight:900}
+.banner svg{width:clamp(90px,20vw,190px);flex:none;color:#fff}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:32px 0 16px}
+h2{text-align:center;font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px}
+.card h3{font-family:'JetBrains Mono',monospace;margin:0}
+.price{font-size:20px;font-weight:800}
+.pay{display:flex;flex-direction:column;align-items:center;gap:44px;max-width:760px;margin:auto;padding:44px 20px}
+.pay img{height:90px;max-width:100%;object-fit:contain}
+.pay hr{width:96px;border:0;border-top:2px solid #e2e8f0;margin:0}
+footer{background:#D8E7FF;margin-top:60px}
+dialog{border:0;border-radius:16px;width:min(420px,92vw);padding:24px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes flow{50%{background-position:100% 50%}}
+section:not([hidden]),.pay>*{animation:up .6s ease backwards}
+.card{animation:up .6s ease backwards;transition:translate .25s,box-shadow .25s}
+.grid .card:nth-child(2),.pay>:nth-child(3){animation-delay:.15s}
+.grid .card:nth-child(3),.pay>:nth-child(5){animation-delay:.3s}
+.grid .card:hover{translate:0 -8px;box-shadow:0 18px 36px -12px #1B2AE055}
+.banner{background-size:200% 200%;animation:flow 8s ease infinite}
+.banner svg{animation:float 4s ease-in-out infinite}
+button{transition:scale .2s,box-shadow .2s}
+button:hover{scale:1.05;box-shadow:0 8px 18px -8px #1B2AE088}
+button:active{scale:.96}
+dialog[open]{animation:up .3s ease}
+.search{max-width:520px;margin:0 auto 28px;padding:3px;border-radius:99px;background:linear-gradient(90deg,#1B2AE0,#38BDF8,#8B5CF6,#1B2AE0);background-size:300% 100%;animation:shine 4s linear infinite;box-shadow:0 10px 30px -10px #1B2AE088;transition:box-shadow .3s,scale .3s}
+.search:focus-within{scale:1.04;box-shadow:0 0 32px #38BDF8aa}
+.search>div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:0 22px;color:#1B2AE0}
+.search svg{width:22px;height:22px;flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:15px 0;font:600 16px Inter,sans-serif;color:#15233E}
+@keyframes shine{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;z-index:9;background:linear-gradient(90deg,#1B2AE0,#38BDF8,#8B5CF6);box-shadow:0 0 14px #38BDF8}
+#bar.go{animation:load .9s ease forwards}
+@keyframes load{80%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+#rf i{display:inline-block;font-style:normal;font-size:18px;line-height:1}
+#rf.go i{animation:spin .9s ease}
+@keyframes spin{to{rotate:720deg}}
+@media (prefers-reduced-motion:reduce){#bar.go,#rf.go i{animation:none!important}}
+nav button:not(.main){background:none;border-color:transparent;box-shadow:none}
+nav button:not(.main):hover{box-shadow:none;text-decoration:underline}
+body,dialog{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 11-9 2-5 9z' fill='%231B2AE0' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 3 2,auto}
+button,button *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 11-9 2-5 9z' fill='%2338BDF8' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 3 2,pointer}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid #38BDF8;border-radius:50%;box-shadow:0 0 12px #38BDF8;pointer-events:none;z-index:99;opacity:0;transition:translate .12s ease-out,scale .2s}
+@media (hover:none),(prefers-reduced-motion:reduce){#ring{display:none}}
+.about{margin-top:40px}.about h2{margin:36px 0 12px}
+.about .card{border-top:4px solid #1B2AE0}
+.steps b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1B2AE0;color:#fff;font-size:18px}
+#intro{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+#intro.done{opacity:0;visibility:hidden}
+#intro svg{width:min(220px,50vw);height:min(220px,50vw);animation:logo 1.4s ease backwards}
+.names{position:absolute;left:0;right:0;bottom:11vh;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:Orbitron,sans-serif}
+.names b{font-size:clamp(30px,7vw,48px);font-weight:800;letter-spacing:.08em;animation:up 1s .8s ease backwards}
+.names span{font-size:15px;letter-spacing:.2em;color:#9fb4ff;animation:up 1s 1.3s ease backwards}
+#intro button{position:absolute;right:16px;top:16px;background:none;color:#fff;border-color:#fff5}
+@keyframes logo{from{opacity:0;scale:.7}}
+@media (prefers-reduced-motion:reduce){#intro,#intro *{animation:none!important;transition:none!important}}
+html{color-scheme:dark}
+body{background:#000;color:#fff}
+.logo{color:#fff}
+.card,dialog{background:#0e0e14;border-color:#26263a;color:#fff}
+.pay img{background:#fff;padding:14px 24px;border-radius:14px;height:100px}
+.pay hr{border-color:#26263a}
+footer{background:#0a0a10}
+nav button:not(.main){color:#9fb4ff}
+h1,.names b,.logo,h2{font-family:Orbitron,sans-serif}
+.panel{max-width:620px;margin:24px auto;padding:48px 24px;text-align:center;border-radius:28px;border:1px solid transparent;background:linear-gradient(#0b0b12,#0b0b12) padding-box,linear-gradient(140deg,#1B2AE0,#0b0b12 45%,#38BDF8) border-box}
+.panel h2{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:16px 0}.panel h2 em{font-style:normal;color:#38BDF8}
+.panel p{color:#a9a9c2}
+.tag{font-size:12px;letter-spacing:.25em;color:#9fb4ff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 32px}
+.chips span{border:1px solid #26263a;border-radius:99px;padding:6px 14px;font-size:13px}
+.panel .cta{display:block;margin:0 auto 12px;background:#fff;color:#000;border:0;border-radius:99px;padding:14px 32px;font-size:15px}
+.panel small{color:#77778f}
+#stars{display:flex;justify-content:center;margin-top:20px}
+#stars button{background:none;border:0;box-shadow:none;padding:0 5px;font-size:clamp(40px,10vw,60px);color:#2a2a3c;transition:color .2s,scale .2s}
+#stars button.on{color:#ffc93c}
+#thanks{min-height:52px}
+.simple{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#1B2AE044,transparent 60%)}
+.simple svg{width:84px;height:84px;color:#fff}
+.simple h2{font-size:clamp(30px,7vw,52px);margin:28px 0 8px}
+.simple p{color:#a9a9c2;font-size:17px;line-height:1.9;margin:0 0 32px}
+.simple button{background:#1B2AE0;color:#fff;border:0;border-radius:99px;padding:15px 44px;font-size:16px}
 </style>
 </head>
 <body>
+<svg hidden><symbol id="k" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><polygon points="100,18 138,40 138,84 100,106 62,84 62,40"/><polygon points="74,80 112,102 112,146 74,168 36,146 36,102"/><polygon points="126,80 164,102 164,146 126,168 88,146 88,102"/></g></symbol></svg>
+
+<div id="intro">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#k"/></svg>
+  <div class="names"><b>ArchStore</b><span>ArchSoba * Wi3f</span></div>
+  <button onclick="skipIntro()">Skip</button>
+</div>
+<div id="bar"></div>
 <header>
-  <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="brand">ArchSoba<i>.dev</i></div>
-  <div class='right'><a id='gh' href='https://github.com/nadrfhd80-svg/archsoba' target='_blank' rel='noopener noreferrer' aria-label='Open my GitHub'><svg width='18' height='18' viewBox='0 0 24 24' aria-hidden='true'><path fill='currentColor' d='M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z'/></svg></a><button id='tbtn' aria-label='Toggle terminal' aria-pressed='true'><svg width='20' height='14' viewBox='0 0 20 16' aria-hidden='true'><rect x='1' y='1' width='18' height='14' rx='2' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M5 5l3 3-3 3M10 11h5' fill='none' stroke='currentColor' stroke-width='1.6'/></svg></button><button id="theme" aria-label="Toggle theme">theme</button><button id='burger' aria-label='Open menu' aria-expanded='false'><svg width='20' height='14' viewBox='0 0 20 14' aria-hidden='true'><path d='M0 1h20M0 7h20M0 13h20' stroke='currentColor' stroke-width='2'/></svg></button></div>
+  <button class="logo" onclick="show('home')"><svg><use href="#k"/></svg>ArchStore</button>
+  <nav>
+    <button onclick="show('home')">Home</button>
+    <button onclick="document.getElementById('q').value='';window.list();show('plugins')">Plugins</button>
+    <button onclick="show('payment')">The Payment Method</button>
+    <button onclick="show('custom')">Custom Plugin</button>
+    <button onclick="show('feedback')">Feedback</button>
+    <button id="rf" onclick="refresh()"><i>↻</i> Refresh</button>
+    <button class="main" onclick="cart()">Cart <span id="n">0</span></button>
+  </nav>
 </header>
-<div id='menu' hidden><a href='#Main'>Home</a><a href='#worked-with'>Worked With</a><a href='#contact'>Contact</a></div>
-<section id='worked' hidden>
-<a href='#Main' class='cm'>&lt; back to code</a>
-<h2>Worked with</h2>
-<p class='cm'>// Teams and servers I have built plugins for.</p>
-<div class='stage' id='slides' aria-roledescription='carousel'></div>
-<div class='ctrl'><button id='prev' aria-label='Previous'>&lt;</button><div id='sdots'></div><button id='next' aria-label='Next'>&gt;</button></div>
-</section>
-<nav role="tablist" id="tabs"></nav>
-<main><div class="gutter" id="gut" aria-hidden="true"></div><pre id="code" tabindex="0"></pre></main>
-<div id='term'><div class='tbar'><span>Terminal</span><button id='tclose' aria-label='Close terminal'>✕</button></div><div id='out' aria-live='polite'></div><label class='ln'><span class='ps'>soba@dev &gt;</span><input id='in' dir='ltr' autocomplete='off' autocapitalize='off' autocorrect='off' spellcheck='false' aria-label='Terminal input'></label></div>
-<footer><span id="file">Main.java</span><span>Java · Maven · UTF-8 · ArchSoba.dev</span></footer>
-<div class='visits' id='visits' title='Visitors' aria-label='Visitors'><svg width='16' height='12' viewBox='0 0 24 16' aria-hidden='true'><path d='M1 8s4.5-7 11-7 11 7 11 7-4.5 7-11 7S1 8 1 8z' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='12' cy='8' r='3.2' fill='currentColor'/></svg><span id='vcount'>-</span></div>
-<div class='credit'>Made 2026 Build By ArchSoba Developer</div>
 
+<main>
+  <section id="home" class="center">
+    <h1>Passionate creators redefining the Minecraft plugin community</h1>
+    <form onsubmit="event.preventDefault();window.list();show('plugins')"><div class="search"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search Practice, SMPCore, Optimize…" aria-label="Search plugin" ></div></div></form>
+    <p>Plugins for PvP practice, survival servers and better performance.</p>
+    <div class="row">
+      <button onclick="document.getElementById('q').value='';window.list();show('plugins')">View all plugins</button>
+      <button class="main" onclick="show('payment')">The Payment Method</button>
+    </div>
+    <div class="about">
+      <h2>About ArchStore</h2>
+      <p>ArchSoba and Wi3f own ArchStore together. We are two friends who love Minecraft and make plugins for server owners. Each of us builds our own plugins, and we share them in one store.</p>
+      <div class="grid">
+        <div class="card"><h3>ArchSoba</h3><p>Owner. Made <b>Practice.jar</b>, where players spawn bots and practice PvP, and <b>ServerOptimize.jar</b>, which helps reduce lag.</p></div>
+        <div class="card"><h3>Wi3f</h3><p>Owner and developer. Made <b>SMPCore.jar</b>, an SMP plugin in the style of DonutSMP.</p></div>
+      </div>
+      <h2>How to buy</h2>
+      <div class="grid steps">
+        <div class="card"><b>1</b><p>Choose your plugin.</p></div>
+        <div class="card"><b>2</b><p>Open a ticket in our Discord.</p></div>
+        <div class="card"><b>3</b><p>Pay in Saudi Riyal (SAR) by bank.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plugins" hidden>
+    <h2>Our plugins</h2>
+    <div class="grid" id="list"></div>
+  </section>
+
+  <section id="payment" hidden>
+    <h2>The Payment Method</h2>
+    <div class="card pay">
+      <div class="logo"><svg><use href="#k" style="color:#1B2AE0"/></svg><span style="color:#1B2AE0">ArchStore</span></div>
+      <hr>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Al_Rajhi_Bank_Logo.svg" alt="Al Rajhi Bank">
+      <hr>
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Banque_Saudi_Fransi_Logo.svg" alt="Banque Saudi Fransi">
+    </div>
+    <div class="center" style="margin-top:28px">
+      <p>To pay, open a ticket in our Discord server and tell us which plugin you want.</p>
+      <button class="main" onclick="openTicket()">Open a ticket on Discord</button>
+    </div>
+  </section>
+  <section id="feedback" hidden>
+    <div class="panel">
+      <span class="tag">FEEDBACK</span>
+      <h2>How was it?</h2>
+      <div id="stars"><button onclick="rate(1)" aria-label="1 out of 5 stars">★</button><button onclick="rate(2)" aria-label="2 out of 5 stars">★</button><button onclick="rate(3)" aria-label="3 out of 5 stars">★</button><button onclick="rate(4)" aria-label="4 out of 5 stars">★</button><button onclick="rate(5)" aria-label="5 out of 5 stars">★</button></div>
+      <p id="thanks" role="status">Tap a star</p>
+      <button class="cta" onclick="openTicket()">Send review on Discord →</button>
+    </div>
+  </section>
+  <section id="custom" hidden>
+    <div class="simple">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#k"/></svg>
+      <h2>Custom Plugin</h2>
+      <p>Have an idea? We can talk about making it.<br>Price in Discord.</p>
+      <button onclick="openTicket()">Open Ticket</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="foot"><span>© 2026 ArchStore. All rights reserved.</span><span>Not affiliated with Mojang or Microsoft.</span></div></footer>
+
+<dialog id="box"></dialog>
+
+<div id="ring"></div>
 <script>
-const K=s=>'<span class="kw">'+s+'</span>',F=s=>'<span class="fn">'+s+'</span>',S=s=>'<span class="str">'+s+'</span>',N=s=>'<span class="num">'+s+'</span>',C=s=>'<span class="cm">'+s+'</span>';
-const files={
-"Main.java":[
-C("// Welcome to ArchSoba.dev"),
-K("package")+" dev.archsoba;",
-"",
-K("import")+" org.bukkit.plugin.java.JavaPlugin;",
-"",
-K("public class")+" "+F("Main")+" "+K("extends")+" JavaPlugin {",
-"",
-"  @Override",
-"  "+K("public void")+" "+F("onEnable")+"() {",
-"    getLogger().info("+S('"ArchSoba plugin enabled!"')+");",
-"  }",
-"}",
-"",
-C("// Minecraft plugin developer: Java + Maven."),
-C("// Open the other tabs to see my plugins and contact info.")],
-"plugins.yml":[
-C("# Replace these with your real plugins"),
-"plugins:",
-"  - name: "+S("MyFirstPlugin"),
-"    about: "+S("Short description of what it adds to the server"),
-"    api: "+S("Spigot / Paper"),
-"    build: "+S("Maven"),
-"    link: "+S("https://github.com/"),
-"",
-"  - name: "+S("MyOtherPlugin"),
-"    about: "+S("Another plugin or mod you built"),
-"    api: "+S("Paper"),
-"    build: "+S("Maven"),
-"    link: "+S("https://github.com/")],
-"about.md":[
-C("# About"),
-"",
-"I'm ArchSoba. I code Minecraft plugins in Java",
-"and build them with Maven.",
-"",
-C("## What I do"),
-"- Write Minecraft plugins (Spigot / Paper)",
-"- Manage dependencies and builds with Maven",
-"- Add commands, events and custom features",
-"",
-C("## Currently"),
-"Learning, building and shipping in public."],
-"pom.xml":[
-C("&lt;!-- Maven build file --&gt;"),
-K("&lt;project&gt;"),
-"  &lt;groupId&gt;dev.archsoba&lt;/groupId&gt;",
-"  &lt;artifactId&gt;my-plugin&lt;/artifactId&gt;",
-"  &lt;version&gt;1.0.0&lt;/version&gt;",
-"",
-"  &lt;dependencies&gt;",
-"    &lt;dependency&gt;",
-"      &lt;groupId&gt;io.papermc.paper&lt;/groupId&gt;",
-"      &lt;artifactId&gt;paper-api&lt;/artifactId&gt;",
-"    &lt;/dependency&gt;",
-"  &lt;/dependencies&gt;",
-K("&lt;/project&gt;")],
-"contact.json":[
-"{",
-"  "+S('"discord"')+": "+S('"_wn6"')+",",
-"  "+S('"github"')+": "+S('"github.com/nadrfhd80-svg/archsoba"')+",",
-"  "+S('"website"')+": "+S('"discord.gg/fkUxwpBk7M')+",",
-"  "+S('"status"')+": "+S('"open to work and collaboration"'),
-"}"]
-};
-const tabs=document.getElementById('tabs'),code=document.getElementById('code'),gut=document.getElementById('gut'),fl=document.getElementById('file');
-function open(name){
-  const lines=files[name];
-  code.innerHTML=lines.join("\n");
-  gut.innerHTML=lines.map((_,i)=>i+1).join("<br>");
-  fl.textContent=name;
-  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.f===name));
-  try{location.hash=name.split('.')[0]}catch(e){}
-}
-Object.keys(files).forEach(n=>{
-  const b=document.createElement('button');b.textContent=n;b.dataset.f=n;b.setAttribute('role','tab');
-  b.onclick=()=>open(n);tabs.appendChild(b);
+const ring = document.getElementById('ring');
+addEventListener('pointermove', e => {
+  ring.style.opacity = 1;
+  ring.style.translate = e.clientX + 'px ' + e.clientY + 'px';
+  ring.style.scale = e.target.closest('button, input') ? 1.5 : 1;
 });
-const start=Object.keys(files).find(n=>n.split('.')[0]===location.hash.slice(1))||"Main.java";
-const initHash=location.hash;open(start);if(initHash==='#worked-with')location.hash='worked-with';
+const P = [
+  ['Practice.jar', 9, 'Spawn bots and practice your PvP against them.', '1.21.11 (Paper / Folia)'],
+  ['SMPCore.jar', 28, 'An SMP plugin in the style of DonutSMP, made by Wi3f.', '1.21.11 (Paper / Purpur)'],
+  ['ServerOptimize.jar', 15, 'Chunk cleaner, entity limiter and lag profiler for better TPS.', '1.21.11 (Paper / Folia / Velocity)']
+];
+const items = new Set();
 
-// Terminal typing (one load moment)
-const term=document.getElementById('term');
-const cmd="mvn clean package";
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const out=document.getElementById('out'),inp=document.getElementById('in');
-let busy=false;
-const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,40):ms));
-function say(html){const d=document.createElement('div');d.innerHTML=html;out.appendChild(d);term.scrollTop=term.scrollHeight;return d}
-async function runBuild(){
-  busy=true;inp.disabled=true;inp.value='';
-  const ln=say('<span class="ps">soba@dev &gt;</span> <span class="typed"></span><span class="cursor"></span>');
-  const typed=ln.querySelector('.typed');
-  for(let i=1;i<=cmd.length;i++){typed.textContent=cmd.slice(0,i);await sleep(70)}
-  await sleep(350);
-  ln.querySelector('.cursor').remove();
-  const steps=[['[INFO] Scanning for projects...',500],['[INFO] Building my-plugin 1.0.0',400],['[INFO] --- maven-clean-plugin:clean ---',500],['[INFO] --- maven-resources-plugin:resources ---',500],['[INFO] --- maven-compiler-plugin:compile ---',600],['[INFO] Compiling 1 source file',500]];
-  for(const [t,ms] of steps){say('<span class="cm">'+t+'</span>');await sleep(ms)}
-  const bar=say('');
-  for(let p=0;p<=100;p+=5){const n=p/5;bar.innerHTML='Packaging [<span class="ok">'+'#'.repeat(n)+'</span>'+'-'.repeat(20-n)+'] '+p+'%';term.scrollTop=term.scrollHeight;await sleep(90)}
-  say('<span class="cm">[INFO] Building jar: target/my-plugin-1.0.0.jar</span>');await sleep(400);
-  say('<span class="ok">[INFO] BUILD SUCCESS</span>');
-  say('<span class="cm">[INFO] Total time: 4.2 s</span>');
-  inp.disabled=false;busy=false;inp.focus();
+// Put your Discord invite link between the quotes
+const DISCORD = 'https://discord.gg/F3rjrhUYbz';
+function openTicket() {
+  if (DISCORD) window.open(DISCORD, '_blank', 'noopener');
+  else alert('The Discord link is not added yet.');
 }
-inp.addEventListener('input',()=>{if(!busy&&inp.value)runBuild()});
-term.addEventListener('click',()=>inp.focus());
-const tbtn=document.getElementById('tbtn');
-let termOpen=true;
-function setTerm(v){termOpen=v;term.hidden=!v||location.hash==='#worked-with';tbtn.setAttribute('aria-pressed',String(v));if(v&&!term.hidden)inp.focus()}
-document.getElementById('tclose').onclick=e=>{e.stopPropagation();setTerm(false)};
-tbtn.onclick=()=>setTerm(!termOpen);
-say('<span class="cm">// type anything to build the plugin</span>');
 
-// Menu + Worked With page
-const wk=document.getElementById('worked'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
-const others=[tabs,document.querySelector('main'),term];
-const clients=[{n:'ArticMc 🇸🇦',t:'Minecraft server',img:'data:image/jpeg;base64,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'}];
-const track=document.getElementById('slides'),sd=document.getElementById('sdots');
-let cur=0,timer=null;
-clients.forEach((c,i)=>{
-  const s=document.createElement('div');s.className='slide';
-  const logo=c.img?'<img src="'+c.img+'" alt="'+c.n+' logo">':'<div class="logo">'+c.n.split(' ').map(w=>w[0]).join('')+'</div>';
-  s.innerHTML=logo+'<div class="cn">'+c.n+'</div><div class="cm">'+c.t+'</div>';
-  s.style.transform=i?'translateX(-100%)':'translateX(0)';
-  track.appendChild(s);
-  const d=document.createElement('button');d.setAttribute('aria-label','Show '+c.n);d.onclick=()=>{go(i);restart()};sd.appendChild(d);
-});
-function dotsUpdate(){[...sd.children].forEach((d,i)=>d.className=i===cur?'on':'')}
-function go(n){if(n===cur)return;const a=track.children[cur],b=track.children[n];b.style.transition='none';b.style.transform='translateX(-100%)';void b.offsetWidth;b.style.transition='';a.style.transform='translateX(100%)';b.style.transform='translateX(0)';cur=n;dotsUpdate();}
-function step(d){go((cur+d+clients.length)%clients.length)}
-function startSlides(){if(!timer&&!reduce)timer=setInterval(()=>step(1),3000)}
-function stopSlides(){clearInterval(timer);timer=null}
-function restart(){stopSlides();startSlides()}
-document.getElementById('prev').onclick=()=>{step(-1);restart()};
-document.getElementById('next').onclick=()=>{step(1);restart()};
-dotsUpdate();
-if(clients.length<2)document.querySelector('.ctrl').hidden=true;
-function route(){
-  const w=location.hash==='#worked-with';
-  wk.hidden=!w;[tabs,document.querySelector('main')].forEach(e=>e.hidden=w);term.hidden=w||!termOpen;
-  menu.hidden=true;burger.setAttribute('aria-expanded','false');
-  if(w)startSlides();else stopSlides();
-  const f=Object.keys(files).find(n=>n.split('.')[0]===location.hash.slice(1));
-  if(f&&fl.textContent!==f)open(f);
+function show(id) {
+  ['home', 'plugins', 'payment', 'feedback', 'custom'].forEach(s => document.getElementById(s).hidden = s !== id);
+  scrollTo(0, 0);
 }
-burger.onclick=()=>{menu.hidden=!menu.hidden;burger.setAttribute('aria-expanded',String(!menu.hidden))};
-menu.onclick=()=>{menu.hidden=true;burger.setAttribute('aria-expanded','false')};
-addEventListener('hashchange',route);
-route();
-
-// Theme toggle
-const root=document.documentElement;
-document.getElementById('theme').onclick=()=>{
-  const light=getComputedStyle(root).getPropertyValue('--bg').trim()==='#f6f7fb';
-  root.setAttribute('data-theme',light?'dark':'light');
-};
-</script>
-<script>
-(async()=>{
-  const el=document.getElementById('vcount');
-  try{
-    if(!window.claude)return;
-    const db=await claude.use('db'),user=await claude.use('user');
-    if(!db)return;
-    db.collection('visitors').onSnapshot(sn=>{el.textContent=String(sn.docs.length)},()=>{});
-    if(user){
-      const id=await user.id();
-      const ref=db.doc('visitors/'+id);
-      const sn=await ref.get();
-      if(!sn.exists&&!(sn.metadata&&sn.metadata.fromCache))await ref.set({t:Date.now()});
-    }
-  }catch(e){}
-})();
+function list() {
+  const q = document.getElementById('q').value.toLowerCase();
+  document.getElementById('list').innerHTML = P.map((p, i) =>
+    (p[0] + p[2]).toLowerCase().includes(q)
+      ? `<div class="card"><h3>${p[0]}</h3><small>${p[3]}</small><p>${p[2]}</p><p class="price">SAR ${p[1].toFixed(2)}</p><button class="main" onclick="add(${i})">Add to Cart</button></div>`
+      : '').join('') || '<p>No plugin found.</p>';
+}
+function add(i) { items.add(i); cart(); }
+function remove(i) { items.delete(i); cart(); }
+function cart() {
+  const box = document.getElementById('box');
+  let total = 0;
+  const rows = [...items].map(i => {
+    total += P[i][1];
+    return `<p>${P[i][0]} — SAR ${P[i][1].toFixed(2)} <button onclick="remove(${i})">Remove</button></p>`;
+  }).join('') || '<p>Your cart is empty.</p>';
+  document.getElementById('n').textContent = items.size;
+  box.innerHTML = `<h3>Your cart</h3>${rows}<p class="price">Total: SAR ${total.toFixed(2)}</p>
+    <div class="row"><button onclick="box.close()">Close</button><button class="main" onclick="box.close();show('payment')">Go to payment</button></div>`;
+  if (!box.open) box.showModal();
+}
+function refresh() {
+  const els = [document.getElementById('bar'), document.getElementById('rf')];
+  els.forEach(e => { e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); });
+  setTimeout(() => {
+    const page = document.querySelector('main > section:not([hidden])');
+    document.getElementById('q').value = '';
+    list();
+    page.hidden = true; void page.offsetWidth; page.hidden = false;
+  }, 600);
+}
+list();
+function rate(n) {
+  document.querySelectorAll('#stars button').forEach((star, i) => star.classList.toggle('on', i < n));
+  document.getElementById('thanks').textContent = ['Very bad', 'Bad', 'Okay', 'Good', 'Amazing'][n - 1] + ' — send it to us on Discord.';
+}
+function skipIntro() { document.getElementById('intro').classList.add('done'); }
+setTimeout(skipIntro, 4500);
+addEventListener('keydown', e => { if (e.key === 'Escape') skipIntro(); });
 </script>
 </body>
 </html>
